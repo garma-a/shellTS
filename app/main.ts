@@ -1,4 +1,6 @@
 import { createInterface } from "readline/promises";
+
+const validCommandsSet = new Set(["echo", "type", "exit"]);
 async function main() {
 
   const rl = createInterface({
@@ -18,7 +20,9 @@ async function main() {
         console.log(rest.join(" "));
         break;
       case "type":
-        console.log(`${rest[0]} is a shell builtin`);
+        if (validCommandsSet.has(rest[0]))
+          console.log(`${rest[0]} is a shell builtin`);
+        else console.log(`${rest[0]} not found`);
         break;
 
       default:
