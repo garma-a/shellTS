@@ -1,6 +1,4 @@
 import { createInterface } from "readline/promises";
-
-
 async function main() {
 
   const rl = createInterface({
@@ -18,6 +16,9 @@ async function main() {
         break;
       case "echo":
         console.log(rest.join(" "));
+        break;
+      case "type":
+        console.log(`${rest[0]} is a shell builtin`);
         break;
 
       default:
