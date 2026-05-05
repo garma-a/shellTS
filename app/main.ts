@@ -1,12 +1,22 @@
 import { createInterface } from "readline/promises";
 
-const rl = createInterface({
-  input: process.stdin,
-  output: process.stdout,
-});
+
+async function main() {
+
+  const rl = createInterface({
+    input: process.stdin,
+    output: process.stdout,
+  });
+  while (true) {
+    const prompt = await rl.question("$ ");
+    console.log(`${prompt}: command not found`);
+  }
 
 
-const prompt = await rl.question("$ ");
-console.log(`${prompt}: command not found`);
+  rl.close();
 
-rl.close();
+
+}
+
+
+main();
