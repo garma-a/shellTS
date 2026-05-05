@@ -6,7 +6,7 @@ const rl = createInterface({
 });
 
 
-const prompt = await rl.question("$");
+const prompt = await rl.question("$ ");
 console.log(`${prompt}: command not found`);
 
 rl.close();
