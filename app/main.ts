@@ -9,13 +9,17 @@ async function main() {
   });
   while (true) {
     const prompt = await rl.question("$ ");
-    console.log(`${prompt}: command not found`);
+
+    switch (prompt) {
+      case "exit":
+        rl.close();
+        return;
+      default:
+        console.log(`${prompt}: command not found`);
+    }
+
+
   }
-
-
-  rl.close();
-
-
 }
 
 
