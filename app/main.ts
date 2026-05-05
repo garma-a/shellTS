@@ -1,4 +1,4 @@
-import { createInterface } from "readline";
+import { createInterface } from "readline/promises";
 
 const rl = createInterface({
   input: process.stdin,
@@ -7,3 +7,8 @@ const rl = createInterface({
 });
 
 rl.prompt();
+
+const prompt = await rl.question("");
+console.log(`${prompt}: command not found`);
+
+rl.close();
