@@ -17,7 +17,7 @@ async function main() {
         return;
         break;
       case "echo":
-        console.log(rest);
+        console.log(rest.join(""));
         break;
 
       default:
