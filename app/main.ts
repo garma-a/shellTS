@@ -9,11 +9,17 @@ async function main() {
   });
   while (true) {
     const prompt = await rl.question("$ ");
+    const command = prompt.split(" ")[0], rest = prompt.split(" ").slice(1);
 
-    switch (prompt) {
+    switch (command) {
       case "exit":
         rl.close();
         return;
+        break;
+      case "echo":
+        console.log(rest);
+        break;
+
       default:
         console.log(`${prompt}: command not found`);
     }
